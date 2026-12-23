@@ -1,3 +1,3 @@
-# Bölüm 08: Repomix
+# Bölüm 8 — Repomix
 
-İçerik bu depoya henüz eklenmedi. Bu sayfa, QR yönlendirmesinin hedef klasörünün var olması için oluşturulmuştur.
+- `.repomixignore` — bölümde anlatılan örnek dışlama listesi (kendi projenize göre uyarlayın).

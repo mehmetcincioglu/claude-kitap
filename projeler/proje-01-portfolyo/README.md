@@ -1,3 +1,3 @@
-# Proje 1: Portfolyo ve Blog
+# Proje 1 — Portfolyo ve Blog (Bölüm 11)
 
-Proje dosyaları bu depoya henüz eklenmedi. Bu sayfa, QR yönlendirmesinin hedef klasörünün var olması için oluşturulmuştur.
+Tek dosyalık portfolyo sayfası: `index.html`. Tarayıcıda açın veya GitHub Pages ile yayınlayın.

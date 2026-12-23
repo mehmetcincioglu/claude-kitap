@@ -1,3 +1,5 @@
-# Bölüm 03: OdakAsistanı
+# Bölüm 3 — OdakAsistanı
 
-İçerik bu depoya henüz eklenmedi. OdakAsistanı içeriği `odak-asistani/` alt klasörüne bekleniyor.
+Bölümde adım adım kurulan Pomodoro zamanlayıcı ve görev listesi.
+
+- `odak-asistani/index.html` — tek dosyalık uygulama; tarayıcıda açmanız yeterli.

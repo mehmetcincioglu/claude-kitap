@@ -1,0 +1,26 @@
+name: Claude Yardımcısı
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+jobs:
+  yardimci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Yalnızca @claude geçen ve güvendiğiniz kişilerce
+    # yazılan yorumlar çalıştırır.
+    if: >-
+      contains(github.event.comment.body, '@claude') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+      github.event.comment.author_association)
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}

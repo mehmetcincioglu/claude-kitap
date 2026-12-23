@@ -1,0 +1,9 @@
+# .repomixignore
+node_modules/
+dist/
+coverage/
+*.log
+*.png
+*.jpg
+package-lock.json
+docs/arsiv/

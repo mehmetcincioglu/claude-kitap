@@ -1,2 +1,18 @@
-durum,not
-beklemede,"Ek C'nin gerçek lisans ve QR doğrulama verileri henüz bu depoya eklenmedi."
+kod,baslik,adres
+QR-00,"Ana Depo ve Kılavuz",https://mehmetcincioglu.github.io/claude-kitap/
+QR-01,"Bölüm 01: LLM Mekaniği",https://mehmetcincioglu.github.io/claude-kitap/01/
+QR-02,"Bölüm 02: Claude Ekosistemi",https://mehmetcincioglu.github.io/claude-kitap/02/
+QR-03,"Bölüm 03: OdakAsistanı",https://mehmetcincioglu.github.io/claude-kitap/03/
+QR-04,"Bölüm 04: Git İş Akışları",https://mehmetcincioglu.github.io/claude-kitap/04/
+QR-05,"Bölüm 05: İleri Prompt",https://mehmetcincioglu.github.io/claude-kitap/05/
+QR-06,"Bölüm 06: Hata Ayıklama",https://mehmetcincioglu.github.io/claude-kitap/06/
+QR-07,"Bölüm 07: Dokümantasyon",https://mehmetcincioglu.github.io/claude-kitap/07/
+QR-08,"Bölüm 08: Repomix",https://mehmetcincioglu.github.io/claude-kitap/08/
+QR-09,"Bölüm 09: Claude Code ve MCP",https://mehmetcincioglu.github.io/claude-kitap/09/
+QR-10,"Bölüm 10: GitHub Actions",https://mehmetcincioglu.github.io/claude-kitap/10/
+QR-P1,"Proje 1: Portfolyo ve Blog",https://mehmetcincioglu.github.io/claude-kitap/p1/
+QR-P2,"Proje 2: Veri Analiz Aracı",https://mehmetcincioglu.github.io/claude-kitap/p2/
+QR-P3,"Proje 3: Kanban Uygulaması",https://mehmetcincioglu.github.io/claude-kitap/p3/
+QR-EA,"Ek A: 50 Git Komutu",https://mehmetcincioglu.github.io/claude-kitap/ek-a/
+QR-EB,"Ek B: 52 XML Prompt",https://mehmetcincioglu.github.io/claude-kitap/ek-b/
+QR-EC,"Ek C: Teknik Altyapı ve QR Tablosu",https://mehmetcincioglu.github.io/claude-kitap/ek-c/

@@ -1,3 +1,3 @@
-# Bölüm 09: Claude Code ve MCP
+# Bölüm 9 — Claude Code ve MCP
 
-İçerik bu depoya henüz eklenmedi. Bu sayfa, QR yönlendirmesinin hedef klasörünün var olması için oluşturulmuştur.
+- `CLAUDE.md` — bölümdeki örnek proje kuralları dosyası; kendi projenize göre uyarlayın.

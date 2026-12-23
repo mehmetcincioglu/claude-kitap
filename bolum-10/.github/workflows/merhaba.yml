@@ -1,0 +1,10 @@
+name: Merhaba
+on:
+  pull_request:
+    types: [opened, synchronize]
+jobs:
+  selam:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: echo "PR kontrolü çalıştı"

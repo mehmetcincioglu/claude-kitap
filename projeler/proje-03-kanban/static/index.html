@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>Kanban</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; }
+    .pano { display: grid; gap: 1rem; grid-template-columns:
+            repeat(auto-fit, minmax(14rem, 1fr)); }
+    .sutun { background: #eef3ff; padding: .75rem;
+             border-radius: .5rem; }
+    .kart { background: #fff; margin: .5rem 0; padding: .5rem;
+            border-radius: .4rem; }
+  </style>
+</head>
+<body>
+  <h1>Kanban</h1>
+  <form id="form">
+    <input id="baslik" maxlength="200" required
+           aria-label="Yeni görev">
+    <button>Ekle</button>
+  </form>
+  <div class="pano">
+    <section class="sutun" id="yapilacak">
+      <h2>Yapılacak</h2></section>
+    <section class="sutun" id="suruyor">
+      <h2>Sürüyor</h2></section>
+    <section class="sutun" id="tamam">
+      <h2>Tamamlandı</h2></section>
+  </div>
+  <script src="kanban.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+import pytest
+import app as m
+
+
+@pytest.fixture
+def istemci(tmp_path):
+    m.DB = str(tmp_path / "test.db")
+    m.tablo_kur()
+    return m.app.test_client()
+
+
+def test_ekle_ve_listele(istemci):
+    r = istemci.post("/api/gorevler", json={"baslik": "Dene"})
+    assert r.status_code == 201
+    liste = istemci.get("/api/gorevler").get_json()
+    assert liste[0]["durum"] == "yapilacak"
+
+
+def test_bos_baslik_reddedilir(istemci):
+    r = istemci.post("/api/gorevler", json={"baslik": "  "})
+    assert r.status_code == 400
+
+
+def test_gecersiz_durum(istemci):
+    istemci.post("/api/gorevler", json={"baslik": "A"})
+    r = istemci.patch("/api/gorevler/1", json={"durum": "bitti"})
+    assert r.status_code == 400
+
+
+def test_sql_enjeksiyonu_veri_kalir(istemci):
+    kotu = "x'); DROP TABLE gorev;--"
+    istemci.post("/api/gorevler", json={"baslik": kotu})
+    liste = istemci.get("/api/gorevler").get_json()
+    assert liste[0]["baslik"] == kotu
