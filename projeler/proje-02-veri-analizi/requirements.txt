@@ -1,2 +1,4 @@
 pandas
+anthropic
+python-dotenv
 pytest
