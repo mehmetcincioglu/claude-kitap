@@ -320,7 +320,7 @@ Köşeli parantezli alanları kendi projenize göre doldurun.
 ```xml
 <system_role>Gözlemlenebilirlik Mühendisi</system_role>
 <context>[Servis dili ve çerçevesi]</context>
-<instructions>PII maskelemesi yapan JSON log biçimi ve correlation ID ekle. </instructions>
+<instructions>PII maskelemesi yapan JSON log formatı ve correlation ID ekle. </instructions>
 ```
 
 ### B.40 — Maliyet ve Kaynak Kotası Analizi
@@ -389,7 +389,7 @@ Köşeli parantezli alanları kendi projenize göre doldurun.
 <instructions>Yeni oturuma aktarılacak kararları, açık hataları ve sonraki tek adımı 150 kelimede özetle.</instructions>
 ```
 
-### B.48 — Haliküsinasyon ve Sürüm Sabitleme Kalkanı
+### B.48 — Halüsinasyon ve Sürüm Sabitleme Kalkanı
 
 ```xml
 <system_role>Teknik Doğrulayıcı</system_role>
