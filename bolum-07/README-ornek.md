@@ -11,7 +11,7 @@ tek dosyalık web uygulaması.
 
 ## Kullanım
 - Odak ve mola süresini seçin.
-- Görev ekleyin, sayaçı başlatın.
+- Görev ekleyin, sayacı başlatın.
 
 ## Mimari
 Uygulama tek bir HTML dosyasıdır; görevler

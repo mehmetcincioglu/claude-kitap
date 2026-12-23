@@ -16,7 +16,7 @@ Yazılımda en sık görülen biçimler:
 
 ## Altı strateji
 1. Modele "bilmiyorum" demesi için izin verin.
-2. Uzun belgelerde önce birebir alıntı çıkarttrın.
+2. Uzun belgelerde önce birebir alıntı çıkarttırın.
 3. Her iddiayı alıntıyla destekletin.
 4. Birden fazla çıktı üretip karşılaştırın.
 5. Yanıtı yinelemeli olarak iyileştirin.

@@ -1,6 +1,6 @@
-# Katılımda Bulunma Rehberi
+# Katkıda Bulunma Rehberi
 
-OdakAsistanı’na katı vermek istediğiniz için
+OdakAsistanı’na katkı vermek istediğiniz için
 teşekkürler.
 
 ## Hata bildirmek
