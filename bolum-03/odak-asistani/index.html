@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OdakAsistanı — Akıllı Pomodoro ve Görev Yöneticisi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#f0f9ff', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .timer-font { font-family: 'JetBrains Mono', monospace; }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s linear;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <header class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold shadow-sm">O</div>
+                <span class="font-bold text-lg tracking-tight">Odak<span class="text-brand-600 dark:text-brand-500">Asistanı</span></span>
+                <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 font-medium">v1.0</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="exportData()" title="Verileri JSON Olarak İndir" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Yedekle</button>
+                <button id="themeToggle" onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Temayı Değiştir">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <section class="lg:col-span-5 flex flex-col items-center justify-center bg-white dark:bg-slate-800/60 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex p-1 bg-slate-100 dark:bg-slate-900 rounded-xl w-full mb-8">
+                <button onclick="setMode('pomodoro')" id="btn-pomodoro" class="mode-btn flex-1 py-2 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 shadow-sm text-brand-600 dark:text-brand-400 transition">Odaklanma (25dk)</button>
+                <button onclick="setMode('shortBreak')" id="btn-shortBreak" class="mode-btn flex-1 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">Kısa Mola (5dk)</button>
+                <button onclick="setMode('longBreak')" id="btn-longBreak" class="mode-btn flex-1 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">Uzun Mola (15dk)</button>
+            </div>
+
+            <div class="relative flex items-center justify-center mb-8">
+                <svg class="w-60 h-60">
+                    <circle class="text-slate-100 dark:text-slate-800" stroke-width="8" stroke="currentColor" fill="transparent" r="110" cx="120" cy="120"/>
+                    <circle id="progressRing" class="progress-ring__circle text-brand-600 dark:text-brand-500" stroke-width="8" stroke-dasharray="691.15" stroke-dashoffset="0" stroke-linecap="round" stroke="currentColor" fill="transparent" r="110" cx="120" cy="120"/>
+                </svg>
+                <div class="absolute flex flex-col items-center">
+                    <span id="timerDisplay" class="timer-font text-5xl font-bold tracking-tight">25:00</span>
+                    <span id="activeTaskLabel" class="text-xs text-slate-400 mt-2 max-w-[180px] truncate text-center">Aktif görev seçilmedi</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 w-full">
+                <button id="startPauseBtn" onclick="toggleTimer()" class="flex-1 py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-sm transition">Başlat</button>
+                <button onclick="resetTimer()" class="py-3.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium transition">Sıfırla</button>
+            </div>
+
+            <div class="w-full mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-4 text-center">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50">
+                    <div id="completedSessions" class="text-xl font-bold text-brand-600">0</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Tamamlanan Oturum</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50">
+                    <div id="totalFocusMinutes" class="text-xl font-bold text-emerald-600">0 dk</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Toplam Odak Süresi</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lg:col-span-7 flex flex-col bg-white dark:bg-slate-800/60 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-lg font-bold">Görev Listesi</h2>
+                    <p class="text-xs text-slate-500">Odaklanmak istediğiniz görevin üzerine tıklayarak aktif edin.</p>
+                </div>
+                <span id="taskCounter" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400">0 Aktif Görev</span>
+            </div>
+
+            <form onsubmit="addTask(event)" class="flex flex-col sm:flex-row gap-2.5 mb-6">
+                <input type="text" id="taskInput" placeholder="Bugün neyi tamamlamak istiyorsun?" required class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <select id="taskCategory" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm focus:outline-none">
+                    <option value="Yazılım">💻 Yazılım</option>
+                    <option value="İçerik">✍️ İçerik</option>
+                    <option value="Tasarım">🎨 Tasarım</option>
+                    <option value="Genel">📌 Genel</option>
+                </select>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-brand-600 hover:bg-slate-800 dark:hover:bg-brand-700 text-white text-sm font-semibold transition">Ekle</button>
+            </form>
+
+            <div class="flex gap-2 mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+                <button onclick="filterTasks('all')" id="filter-all" class="filter-btn text-xs font-semibold px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-700">Tümü</button>
+                <button onclick="filterTasks('active')" id="filter-active" class="filter-btn text-xs font-medium px-3 py-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">Devam Edenler</button>
+                <button onclick="filterTasks('completed')" id="filter-completed" class="filter-btn text-xs font-medium px-3 py-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">Tamamlananlar</button>
+            </div>
+
+            <ul id="taskList" class="space-y-2.5 flex-1 overflow-y-auto max-h-[380px] pr-1"></ul>
+        </section>
+    </main>
+
+    <footer class="py-4 text-center text-xs text-slate-400 border-t border-slate-200 dark:border-slate-800">
+        Claude AI ve GitHub Başucu Rehberi — Uygulama Projesi
+    </footer>
+
+    <script>
+        const MODES = { pomodoro: 25 * 60, shortBreak: 5 * 60, longBreak: 15 * 60 };
+        let currentMode = 'pomodoro';
+        let timeLeft = MODES[currentMode];
+        let timerInterval = null;
+        let isRunning = false;
+        let activeTaskId = null;
+        let currentFilter = 'all';
+
+        let tasks = JSON.parse(localStorage.getItem('odak_tasks')) || [];
+        let stats = JSON.parse(localStorage.getItem('odak_stats')) || { sessions: 0, minutes: 0 };
+        const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 110;
+
+        function playNotificationSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.3);
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 1.2);
+            } catch (e) { console.warn('Ses motoru başlatılamadı:', e); }
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const seconds = (timeLeft % 60).toString().padStart(2, '0');
+            const displayStr = `${minutes}:${seconds}`;
+            document.getElementById('timerDisplay').textContent = displayStr;
+            document.title = `${displayStr} — OdakAsistanı`;
+            const totalTime = MODES[currentMode];
+            const offset = CIRCLE_CIRCUMFERENCE - (timeLeft / totalTime) * CIRCLE_CIRCUMFERENCE;
+            document.getElementById('progressRing').style.strokeDashoffset = offset;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('startPauseBtn');
+            if (isRunning) {
+                clearInterval(timerInterval);
+                isRunning = false;
+                btn.textContent = 'Devam Et';
+            } else {
+                isRunning = true;
+                btn.textContent = 'Duraklat';
+                timerInterval = setInterval(() => {
+                    if (timeLeft > 0) { timeLeft--; updateTimerDisplay(); }
+                    else { completeSession(); }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            timeLeft = MODES[currentMode];
+            document.getElementById('startPauseBtn').textContent = 'Başlat';
+            updateTimerDisplay();
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'dark:bg-slate-800', 'shadow-sm', 'text-brand-600', 'dark:text-brand-400');
+                btn.classList.add('text-slate-500');
+            });
+            const activeBtn = document.getElementById(`btn-${mode}`);
+            activeBtn.classList.add('bg-white', 'dark:bg-slate-800', 'shadow-sm', 'text-brand-600', 'dark:text-brand-400');
+            activeBtn.classList.remove('text-slate-500');
+            resetTimer();
+        }
+
+        function completeSession() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            playNotificationSound();
+            document.getElementById('startPauseBtn').textContent = 'Başlat';
+            if (currentMode === 'pomodoro') {
+                stats.sessions += 1;
+                stats.minutes += 25;
+                saveStats();
+                renderStats();
+                if (activeTaskId) {
+                    const task = tasks.find(t => t.id === activeTaskId);
+                    if (task) { task.pomodoros = (task.pomodoros || 0) + 1; saveTasks(); renderTasks(); }
+                }
+                alert('Tebrikler! Bir odaklanma oturumunu tamamladınız. Kısa bir mola verebilirsiniz.');
+                setMode('shortBreak');
+            } else {
+                alert('Mola süresi doldu! Yeni bir odaklanma oturumuna hazır mısınız?');
+                setMode('pomodoro');
+            }
+        }
+
+        function addTask(event) {
+            event.preventDefault();
+            const input = document.getElementById('taskInput');
+            const category = document.getElementById('taskCategory').value;
+            const title = input.value.trim();
+            if (!title) return;
+            const newTask = { id: Date.now().toString(), title, category, completed: false, pomodoros: 0, createdAt: new Date().toISOString() };
+            tasks.unshift(newTask);
+            if (!activeTaskId) selectActiveTask(newTask.id);
+            saveTasks();
+            renderTasks();
+            input.value = '';
+        }
+
+        function toggleTaskComplete(id, event) {
+            event.stopPropagation();
+            const task = tasks.find(t => t.id === id);
+            if (task) { task.completed = !task.completed; saveTasks(); renderTasks(); }
+        }
+
+        function deleteTask(id, event) {
+            event.stopPropagation();
+            tasks = tasks.filter(t => t.id !== id);
+            if (activeTaskId === id) { activeTaskId = null; document.getElementById('activeTaskLabel').textContent = 'Aktif görev seçilmedi'; }
+            saveTasks();
+            renderTasks();
+        }
+
+        function selectActiveTask(id) {
+            activeTaskId = id;
+            const task = tasks.find(t => t.id === id);
+            if (task) { document.getElementById('activeTaskLabel').textContent = `Odak: ${task.title}`; }
+            renderTasks();
+        }
+
+        function filterTasks(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-200', 'dark:bg-slate-700', 'font-semibold');
+                btn.classList.add('text-slate-500', 'font-medium');
+            });
+            const activeFilterBtn = document.getElementById(`filter-${filter}`);
+            activeFilterBtn.classList.add('bg-slate-200', 'dark:bg-slate-700', 'font-semibold');
+            activeFilterBtn.classList.remove('text-slate-500', 'font-medium');
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const listEl = document.getElementById('taskList');
+            listEl.innerHTML = '';
+            const filtered = tasks.filter(t => {
+                if (currentFilter === 'active') return !t.completed;
+                if (currentFilter === 'completed') return t.completed;
+                return true;
+            });
+            document.getElementById('taskCounter').textContent = `${tasks.filter(t => !t.completed).length} Aktif Görev`;
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<li class="text-center py-8 text-sm text-slate-400">Bu görünümde gösterilecek görev bulunmuyor.</li>`;
+                return;
+            }
+            filtered.forEach(task => {
+                const isSelected = task.id === activeTaskId;
+                const li = document.createElement('li');
+                li.onclick = () => selectActiveTask(task.id);
+                li.className = `p-3.5 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${
+                    isSelected ? 'border-brand-500 bg-brand-50/40 dark:bg-brand-900/20' : 'border-slate-200 dark:border-slate-700/70 hover:border-slate-300 dark:hover:border-slate-600'
+                }`;
+                li.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <input type="checkbox" ${task.completed ? 'checked' : ''} onclick="toggleTaskComplete('${task.id}', event)" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 cursor-pointer">
+                        <div class="truncate">
+                            <div class="text-sm font-medium truncate ${task.completed ? 'line-through text-slate-400' : ''}">${escapeHTML(task.title)}</div>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHTML(task.category)}</span>
+                                <span class="text-[11px] text-slate-400">🍅 ${task.pomodoros || 0} oturum</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="deleteTask('${task.id}', event)" title="Görevi Sil" class="text-slate-400 hover:text-rose-500 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">✕</button>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+        function saveTasks() { localStorage.setItem('odak_tasks', JSON.stringify(tasks)); }
+        function saveStats() { localStorage.setItem('odak_stats', JSON.stringify(stats)); }
+        function renderStats() {
+            document.getElementById('completedSessions').textContent = stats.sessions;
+            document.getElementById('totalFocusMinutes').textContent = `${stats.minutes} dk`;
+        }
+        function exportData() {
+            const payload = { exportDate: new Date().toISOString(), stats, tasks };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `odakasistani-yedek-${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('odak_theme', isDark ? 'dark' : 'light');
+            document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+        }
+        (function init() {
+            if (localStorage.getItem('odak_theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').textContent = '☀️';
+            }
+            updateTimerDisplay();
+            renderStats();
+            renderTasks();
+        })();
+    </script>
+</body>
+</html>
