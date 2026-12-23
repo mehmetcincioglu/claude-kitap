@@ -1,0 +1,13 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Bağımlılıklar ve sanal ortamlar
+node_modules/
+.venv/
+__pycache__/
+
+# Günlükler ve geçici dosyalar
+*.log
+.DS_Store
