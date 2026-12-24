@@ -26,3 +26,4 @@ Bu depoda API anahtarı yoktur. Kendi anahtarınızı yalnızca `.env` dosyasın
 
 ## Not
 Örnekler eğitim amaçlıdır ve olduğu gibi sunulur. Kullanmadan önce kendi ortamınızda deneyin.
+Deneme
