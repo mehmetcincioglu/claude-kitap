@@ -1,3 +1,5 @@
 # OdakAsistanı
 
-İçerik bu depoya henüz eklenmedi. Bu sayfa, QR yönlendirmesinin hedef klasörünün var olması için oluşturulmuştur.
+Bölüm 3'te Claude ile birlikte yapılan Pomodoro zamanlayıcısı. Uygulamanın tamamı tek bir dosyadır: `index.html`.
+
+Çalıştırmak için dosyayı indirip tarayıcıda açmanız yeterlidir, kurulum gerekmez. Ayarlar ve tamamlanan oturumlar tarayıcının LocalStorage alanında saklanır.
