@@ -1,12 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=https://github.com/mehmetcincioglu/claude-kitap">
-  <title>Claude AI ve GitHub Başucu Rehberi</title>
-  <script>window.location.replace("https://github.com/mehmetcincioglu/claude-kitap");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude AI ve GitHub Başucu Rehberi — Kitap İçerikleri</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0b1128; color: #f4f6fb; line-height: 1.5; }
+  main { max-width: 920px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 8px; }
+  p.lead { color: #b8c2dc; margin: 0 0 28px; max-width: 60ch; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card { display: block; padding: 14px 16px; border: 1px solid #2a3558; border-radius: 12px; background: #121a38; color: inherit; text-decoration: none; }
+  .card:hover, .card:focus-visible { border-color: #f2784b; outline: none; }
+  .card b { display: block; color: #fff; }
+  .card span { color: #9fb0d6; font-size: .9rem; }
+  .main { display: inline-block; margin: 0 0 24px; padding: 10px 16px; border-radius: 10px; background: #f2784b; color: #0b1128; font-weight: 700; text-decoration: none; }
+  footer { margin-top: 36px; color: #8394bb; font-size: .85rem; }
+  footer a { color: #8fd3f4; }
+</style>
 </head>
 <body>
-  <p><a href="https://github.com/mehmetcincioglu/claude-kitap">Ana depoya git</a></p>
+<main>
+  <h1>Claude AI ve GitHub Başucu Rehberi</h1>
+  <p class="lead">Kitaptaki QR kodlarının açtığı içerikler: bölüm notları, kaynak kodlar, çalışan örnek projeler ve ekler. Aşağıdan bölümünüzü seçin.</p>
+  <a class="main" href="https://github.com/mehmetcincioglu/claude-kitap#readme">Ana depo ve kılavuz</a>
+  <div class="grid">
+    <a class="card" href="01/"><b>Bölüm 1: LLM Mekaniği</b><span>Notlar ve şema</span></a>
+    <a class="card" href="02/"><b>Bölüm 2: Claude Ekosistemi</b><span>Projects şablonu</span></a>
+    <a class="card" href="03/"><b>Bölüm 3: OdakAsistanı</b><span>Canlı demo ve kod</span></a>
+    <a class="card" href="04/"><b>Bölüm 4: Git İş Akışları</b><span>.gitignore ve akış</span></a>
+    <a class="card" href="05/"><b>Bölüm 5: İleri Prompt</b><span>XML örnekleri</span></a>
+    <a class="card" href="06/"><b>Bölüm 6: Hata Ayıklama</b><span>Vaka ve testler</span></a>
+    <a class="card" href="07/"><b>Bölüm 7: Dokümantasyon</b><span>README ve Mermaid</span></a>
+    <a class="card" href="08/"><b>Bölüm 8: Repomix</b><span>Repomix ayarı</span></a>
+    <a class="card" href="09/"><b>Bölüm 9: Claude Code ve MCP</b><span>CLAUDE.md ve MCP komutları</span></a>
+    <a class="card" href="10/"><b>Bölüm 10: GitHub Actions</b><span>İş akışı YAML taslakları</span></a>
+    <a class="card" href="p1/"><b>Proje 1: Portfolyo ve Blog</b><span>Canlı sayfa ve kod</span></a>
+    <a class="card" href="p2/"><b>Proje 2: Veri Analiz Aracı</b><span>Python ve CSV</span></a>
+    <a class="card" href="p3/"><b>Proje 3: Kanban Uygulaması</b><span>Full-stack örnek</span></a>
+    <a class="card" href="ek-a/"><b>Ek A: 50 Git Komutu</b><span>Kopya kâğıdı</span></a>
+    <a class="card" href="ek-b/"><b>Ek B: 52 XML Prompt</b><span>Prompt şablonları</span></a>
+    <a class="card" href="ek-c/"><b>Ek C: Teknik Altyapı ve QR Tablosu</b><span>Doğrulama</span></a>
+  </div>
+  <footer>
+    Örnekler eğitim amaçlıdır ve olduğu gibi sunulur; kullanmadan önce kendi ortamınızda deneyin. Depoda API anahtarı bulunmaz; kendi anahtarlarınızı yalnızca <code>.env</code> dosyasında tutun.
+    Depo: <a href="https://github.com/mehmetcincioglu/claude-kitap">github.com/mehmetcincioglu/claude-kitap</a>
+  </footer>
+</main>
 </body>
 </html>
