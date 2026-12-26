@@ -1,0 +1,15 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Yerel ortamlar ve artefaktlar
+.venv/
+venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.log
+.DS_Store

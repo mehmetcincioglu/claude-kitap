@@ -24,5 +24,13 @@ Python projeleri için kendi klasörlerindeki README'ye bakın (`python -m venv 
 ## Güvenlik
 Bu depoda API anahtarı yoktur. Kendi anahtarınızı yalnızca `.env` dosyasına veya GitHub Secrets'a yazın; asla commit etmeyin.
 
+### Anahtar koruma adımları
+
+1. Anthropic API anahtarını **Settings → API keys** bölümünde oluşturun veya döndürün.
+2. Yerel geliştirmede `.env` dosyasına `ANTHROPIC_API_KEY` değeri yazın. `.env` dosyalarını commit etmeyin.
+3. GitHub Actions kullanırken anahtarı **Settings → Secrets and variables → Actions** bölümünde depo sırrı olarak ekleyin.
+4. Bir anahtarın commit geçmişinde bulunduğundan şüphelendiğinizde eski anahtarı iptal edip yeni anahtar oluşturun. Mevcut anahtarı sildiğinizde yeniden kullanamazsınız.
+5. Secret değerlerini issue, PR yorumu, workflow logu veya commit mesajı olarak paylaşmayın.
+
 ## Not
 Örnekler eğitim amaçlıdır ve olduğu gibi sunulur. Kullanmadan önce kendi ortamınızda deneyin.
