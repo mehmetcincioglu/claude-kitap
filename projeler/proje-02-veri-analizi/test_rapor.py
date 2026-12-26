@@ -1,6 +1,7 @@
 """rapor.py için testler. Gerçek API çağrısı YAPMAZ: anthropic ve dotenv sahte modüllerle değiştirilir."""
 import sys
 import types
+from pathlib import Path
 
 import pandas as pd
 
@@ -14,9 +15,11 @@ sys.modules.setdefault("dotenv", dot)
 import rapor  # noqa: E402
 from analiz import temizle, ozetle  # noqa: E402
 
+SATIS_DOSYASI = Path(__file__).with_name("satis.csv")
+
 
 def ozet_ornegi():
-    ham = pd.read_csv("satis.csv", parse_dates=["tarih"])
+    ham = pd.read_csv(SATIS_DOSYASI, parse_dates=["tarih"])
     return ozetle(temizle(ham))
 
 

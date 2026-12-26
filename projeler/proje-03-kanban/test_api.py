@@ -1,5 +1,11 @@
+from pathlib import Path
+
 import pytest
 import app as m
+
+
+def test_db_path_is_independent_of_working_directory():
+    assert m.DB == Path(m.__file__).resolve().with_name("kanban.db")
 
 
 @pytest.fixture

@@ -1,7 +1,8 @@
 import sqlite3
+from pathlib import Path
 from flask import Flask, g, jsonify, request
 
-DB = "kanban.db"
+DB = Path(__file__).resolve().with_name("kanban.db")
 DURUMLAR = ("yapilacak", "suruyor", "tamam")
 app = Flask(__name__, static_folder="static", static_url_path="")
 
