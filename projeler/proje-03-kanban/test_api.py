@@ -27,6 +27,17 @@ def test_bos_baslik_reddedilir(istemci):
     assert r.status_code == 400
 
 
+@pytest.mark.parametrize("veri", [["gorev"], "gorev", 42, None])
+def test_json_nesnesi_olmayan_istek_reddedilir(istemci, veri):
+    assert istemci.post("/api/gorevler", json=veri).status_code == 400
+    assert istemci.patch("/api/gorevler/1", json=veri).status_code == 400
+
+
+@pytest.mark.parametrize("baslik", [42, None, {"metin": "gorev"}])
+def test_metin_olmayan_baslik_reddedilir(istemci, baslik):
+    assert istemci.post("/api/gorevler", json={"baslik": baslik}).status_code == 400
+
+
 def test_gecersiz_durum(istemci):
     istemci.post("/api/gorevler", json={"baslik": "A"})
     r = istemci.patch("/api/gorevler/1", json={"durum": "bitti"})

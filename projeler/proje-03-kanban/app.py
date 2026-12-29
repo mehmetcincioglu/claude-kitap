@@ -42,8 +42,13 @@ def liste():
 
 @app.post("/api/gorevler")
 def ekle():
-    veri = request.get_json(silent=True) or {}
-    baslik = str(veri.get("baslik", "")).strip()
+    veri = request.get_json(silent=True)
+    if not isinstance(veri, dict):
+        return jsonify(hata="json nesnesi gerekli"), 400
+    baslik = veri.get("baslik")
+    if not isinstance(baslik, str):
+        return jsonify(hata="baslik metin olmali"), 400
+    baslik = baslik.strip()
     if not baslik or len(baslik) > 200:
         return jsonify(hata="baslik 1-200 karakter olmali"), 400
     sql = "INSERT INTO gorev (baslik) VALUES (?)"
@@ -56,7 +61,9 @@ def ekle():
 
 @app.patch("/api/gorevler/<int:gid>")
 def guncelle(gid):
-    veri = request.get_json(silent=True) or {}
+    veri = request.get_json(silent=True)
+    if not isinstance(veri, dict):
+        return jsonify(hata="json nesnesi gerekli"), 400
     durum = veri.get("durum")
     if durum not in DURUMLAR:
         return jsonify(hata="gecersiz durum"), 400
